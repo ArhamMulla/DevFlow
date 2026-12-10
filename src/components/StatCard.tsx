@@ -1,0 +1,3 @@
+import type { LucideIcon } from 'lucide-react'
+type StatCardProps = { label: string; value: string; detail: string; icon: LucideIcon; tone: string }
+export function StatCard({ label, value, detail, icon: Icon, tone }: StatCardProps) { return <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"><div className="flex items-start justify-between"><div><p className="text-sm font-medium text-slate-500">{label}</p><p className="mt-2 text-2xl font-semibold tracking-tight text-slate-950">{value}</p></div><span className={`rounded-lg p-2.5 ${tone}`}><Icon size={19} /></span></div><p className="mt-4 text-xs text-slate-400">{detail}</p></div> }

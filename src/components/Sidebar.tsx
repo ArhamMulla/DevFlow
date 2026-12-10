@@ -1,0 +1,14 @@
+import { BarChart3, CheckSquare, FolderKanban, LogOut, Settings, X } from 'lucide-react'
+
+type SidebarProps = { active: string; userEmail?: string; onNavigate: (view: string) => void; onLogout: () => Promise<void>; open: boolean; onClose: () => void }
+
+const links = [{ id: 'dashboard', label: 'Dashboard', icon: BarChart3 }, { id: 'projects', label: 'Projects', icon: FolderKanban }, { id: 'tasks', label: 'My tasks', icon: CheckSquare }]
+
+export function Sidebar({ active, userEmail, onNavigate, onLogout, open, onClose }: SidebarProps) {
+  const initials = userEmail?.slice(0, 2).toUpperCase() ?? 'DF'
+  return <aside className={`${open ? 'translate-x-0' : '-translate-x-full'} fixed left-0 top-0 z-20 flex h-[100dvh] w-64 shrink-0 flex-col overflow-hidden border-r border-slate-200 bg-white p-5 transition-transform lg:translate-x-0`}>
+    <div className="flex items-center justify-between"><button onClick={() => onNavigate('dashboard')} className="flex items-center gap-2.5 text-left"><span className="grid h-9 w-9 place-items-center rounded-xl bg-indigo-600 text-sm font-bold text-white">D</span><span className="text-lg font-bold tracking-tight text-slate-950">dev<span className="text-indigo-600">flow</span></span></button><button onClick={onClose} className="text-slate-400 lg:hidden" aria-label="Close menu"><X size={20} /></button></div>
+    <div className="mt-10 min-h-0 flex-1 overflow-y-auto"><p className="mb-3 px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400">Workspace</p><nav className="space-y-1">{links.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => onNavigate(id)} className={`${active === id ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'} flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition`}><Icon size={18} />{label}</button>)}</nav></div>
+    <div className="mt-auto space-y-1"><button onClick={() => onNavigate('settings')} className={`${active === 'settings' ? 'bg-indigo-50 text-indigo-700' : 'text-slate-500 hover:bg-slate-50 hover:text-slate-900'} flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium`}><Settings size={18} />Settings</button><div className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-5"><div className="grid h-9 w-9 place-items-center rounded-full bg-slate-200 text-xs font-semibold text-slate-600">{initials}</div><div className="min-w-0 flex-1"><p className="truncate text-sm font-medium text-slate-800">{userEmail ?? 'DevFlow user'}</p><p className="truncate text-xs text-slate-400">Signed in</p></div><button onClick={() => void onLogout()} className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="Log out"><LogOut size={16} /></button></div></div>
+  </aside>
+}
